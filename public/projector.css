@@ -1,0 +1,206 @@
+/* ==========================================================
+   Proyector
+   Estilo:  .style-elegante | .style-marco | .style-simple
+   Modo:    .mode-foto | .mode-collage
+   Borde:   .border-dorado | .border-fino | .border-polaroid | .border-ninguno
+   Fondo:   .bg-desenfocado | .bg-oscuro | .bg-dorado
+   ========================================================== */
+.projector-page {
+  overflow: hidden; background: #000; cursor: none;
+  --size: 90; --gap: 0.8vmin;
+  --maxh: calc(var(--size) * 1vh);
+  --maxw: min(calc(var(--size) * 1vw + 4vw), 92vw);
+  --padv: 0px; --padh: 0px;
+}
+.projector-page.show-cursor { cursor: default; }
+
+/* ---------- Fondo ---------- */
+#bgs, #stage, #collage { position: fixed; inset: 0; }
+.bg {
+  position: absolute; inset: -80px; opacity: 0;
+  background-size: cover; background-position: center;
+  filter: blur(14px) brightness(0.34) saturate(1.3); /* la imagen ya viene achicada (App.softBg) */
+}
+.bg-oscuro { background: radial-gradient(ellipse at center, #17130d, #000 75%); }
+.bg-dorado { background: radial-gradient(ellipse at 50% 40%, #3a2a10 0%, #150f07 55%, #000 100%); }
+.bg-oscuro #bgs, .bg-dorado #bgs { display: none; }
+
+#particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+#stage { z-index: 2; }
+#collage { z-index: 2; display: none; }
+.mode-collage #collage { display: grid; }
+.mode-collage #stage { display: none; }
+
+/* ---------- Una foto ---------- */
+.pic {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  opacity: 0; will-change: transform, opacity, filter, clip-path;
+}
+.photo { position: relative; line-height: 0; }
+.ph { position: relative; overflow: hidden; } /* recorta el zoom lento de la foto */
+.photo img {
+  max-height: calc(var(--maxh) - var(--padv));
+  max-width: calc(var(--maxw) - var(--padh));
+  object-fit: contain;
+  will-change: transform;
+}
+.photo figcaption { display: none; }
+.photo { overflow: hidden; }
+
+.border-dorado .photo { border-radius: var(--r-sm); box-shadow: 0 0 0 2px rgba(241, 216, 154, 0.7), 0 0 0 9px rgba(0, 0, 0, 0.35), 0 0 0 10px rgba(217, 174, 85, 0.35), 0 30px 90px rgba(0, 0, 0, 0.75); }
+.border-fino .photo { box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75); outline: 1px solid rgba(241, 216, 154, 0.55); outline-offset: 1.2vmin; overflow: visible; }
+.border-fino .photo img { position: relative; }
+.border-ninguno .photo { box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8); }
+.border-polaroid { --padv: 10vmin; --padh: 3.6vmin; }
+.border-polaroid .photo {
+  background: #f7f2e8; padding: 1.8vmin 1.8vmin 8.2vmin; border-radius: var(--r-sm);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+.border-polaroid .photo figcaption {
+  display: block; position: absolute; left: 0; right: 0; bottom: 2.4vmin; line-height: 1;
+  text-align: center; color: #3b2f1c; font-family: var(--serif); font-style: italic; font-size: 3.4vmin;
+}
+
+/* ---------- Estilo Marco: marco azul y dorado a la medida de cada foto ---------- */
+.style-marco { --mp: 2.4vmin; --mb: 10vmin; --padv: calc(var(--mp) + var(--mb)); --padh: calc(var(--mp) * 2); }
+.style-marco.no-brand { --mb: var(--mp); }
+.style-marco .photo {
+  background: var(--marco-bg); padding: var(--mp) var(--mp) var(--mb);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+}
+/* filete exterior y filete alrededor de la foto */
+.style-marco .photo::before, .style-marco #collage::before {
+  content: ""; position: absolute; inset: calc(var(--mp) * 0.32); z-index: 1; pointer-events: none;
+  border: max(1px, 0.14vmin) solid rgba(227, 189, 104, 0.8);
+}
+.style-marco .ph { outline: max(1.5px, 0.22vmin) solid #e3bd68; outline-offset: calc(var(--mp) * 0.3); }
+
+.marco-band { display: none; }
+.style-marco:not(.no-brand) .photo .marco-band,
+.style-marco.mode-collage:not(.no-brand) #marco-band {
+  display: flex; align-items: center; justify-content: space-between; gap: 2vmin; line-height: 1;
+  position: absolute; left: calc(var(--mp) * 1.4); right: calc(var(--mp) * 1.4);
+  bottom: calc(var(--mp) * 0.32); height: calc(var(--mb) - var(--mp) * 0.62);
+}
+.marco-band .brand-title { font-size: 5.4vmin; }
+.marco-band img { height: 3.6vmin; width: auto; }
+#marco-band { z-index: 3; position: fixed; }
+.style-marco.mode-collage #marco-band { left: calc(var(--mp) * 1.8); right: calc(var(--mp) * 1.8); }
+
+/* ---------- Collage (bento) ---------- */
+#collage {
+  padding: 2.2vmin; gap: var(--gap);
+  grid-template-columns: repeat(var(--cols, 4), 1fr);
+  grid-template-rows: repeat(var(--rows, 3), 1fr);
+}
+.style-marco #collage { background: var(--marco-bg); padding: calc(var(--mp) * 1.3) calc(var(--mp) * 1.3) var(--mb); }
+.style-marco.has-message #collage { padding-bottom: calc(var(--mb) + 11vh); }
+.style-marco.mode-collage.has-message #message { bottom: calc(var(--mb) + 1.5vh); }
+.has-message #collage { padding-bottom: 11vh; }
+
+.cell { position: relative; overflow: hidden; perspective: 1400px; background: rgba(0, 0, 0, 0.4); border-radius: var(--r-sm); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; }
+.face img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; will-change: transform; }
+.border-dorado .cell { box-shadow: inset 0 0 0 1px rgba(241, 216, 154, 0.5); }
+.border-dorado .face::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(241, 216, 154, 0.55); pointer-events: none; }
+.border-polaroid .cell { background: #f7f2e8; }
+.border-polaroid .face { inset: 0.7vmin; }
+.cell.fresh::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  box-shadow: inset 0 0 0 3px var(--gold-2), inset 0 0 40px rgba(241, 216, 154, 0.45);
+  animation: freshGlow 2.4s ease-in-out 3;
+}
+.cell .tag {
+  position: absolute; z-index: 4; left: 1.2vmin; top: 1.2vmin;
+  display: flex; align-items: center; gap: 0.6vmin;
+  background: linear-gradient(180deg, #ecd08b, var(--gold)); color: #22190a;
+  padding: 0.6vmin 1.2vmin; border-radius: var(--r-sm);
+  font-size: 1.5vmin; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  animation: riseIn 0.6s var(--ease) both;
+}
+.cell .tag .i { width: 1.8vmin; height: 1.8vmin; }
+@keyframes freshGlow { 50% { box-shadow: inset 0 0 0 3px var(--gold-2), inset 0 0 80px rgba(241, 216, 154, 0.7); } }
+
+/* ---------- Adornos (estilo elegante, una foto) ---------- */
+#decor, #brand { display: none; }
+.style-elegante.mode-foto:not(.no-decor) #decor { display: block; }
+.style-elegante.mode-foto:not(.no-brand) #brand { display: flex; }
+
+#decor img { position: fixed; z-index: 5; pointer-events: none; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6)); }
+.orn { top: -1vh; height: 20vh; transform-origin: 50% 0; animation: swing 6s ease-in-out infinite alternate; }
+.orn-l { left: 2.5vw; }
+.orn-r { right: 2.5vw; animation-delay: -3s; scale: -1 1; }
+.bal { bottom: -2vh; right: 0.5vw; height: 30vh; scale: -1 1; animation: bob 5s ease-in-out infinite alternate; }
+@keyframes swing { from { rotate: -3deg; } to { rotate: 3deg; } }
+@keyframes bob { from { translate: 0 0; } to { translate: 0 -1.6vh; } }
+
+#brand {
+  position: fixed; z-index: 6; left: 1.6vw; bottom: 2.4vh; pointer-events: none;
+  flex-direction: column; align-items: center; gap: 0.8vh; padding: 1.4vh 1.4vw;
+}
+#brand::before {
+  content: ""; position: absolute; inset: -40% -30%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent);
+}
+#brand .b-title { font-size: 4.4vw; }
+#brand .b-logo { width: 8vw; }
+.portrait-screen #brand .b-title { font-size: 9.5vw; }
+.portrait-screen #brand .b-logo { width: 17vw; }
+.portrait-screen .orn { height: 13vh; }
+.portrait-screen .bal { height: 20vh; }
+
+/* ---------- Superposiciones ---------- */
+#badge-new {
+  position: fixed; z-index: 8; top: 4vh; left: 50%; translate: -50% 0;
+  display: flex; align-items: center; gap: 0.8vw;
+  background: linear-gradient(180deg, #f3dc9f, var(--gold) 70%); color: #22190a;
+  font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
+  padding: 0.8vw 2vw; border-radius: var(--r-sm); font-size: clamp(12px, 1.2vw, 28px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+  opacity: 0; transform: translateY(-20px); transition: 0.6s var(--ease);
+}
+#badge-new .i { width: 1.4em; height: 1.4em; }
+#badge-new.show { opacity: 1; transform: none; }
+.mode-collage #badge-new { display: none; }
+
+#flash {
+  position: fixed; inset: 0; z-index: 7; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(255, 244, 214, 0.85), rgba(217, 174, 85, 0.25) 45%, transparent 75%);
+}
+
+#message {
+  position: fixed; z-index: 7; left: 50%; bottom: 3.2vh; translate: -50% 0;
+  max-width: 64vw; padding: 1.4vh 3vw; text-align: center;
+  background: linear-gradient(180deg, rgba(12, 10, 7, 0.55), rgba(12, 10, 7, 0.85));
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(217, 174, 85, 0.6); border-bottom: 1px solid rgba(217, 174, 85, 0.6);
+  font-family: var(--serif); font-style: italic; font-size: clamp(18px, 2.6vw, 64px); color: var(--gold-2);
+  line-height: 1.2; opacity: 0; transform: translateY(20px); transition: 0.8s var(--ease); pointer-events: none;
+}
+.has-message #message { opacity: 1; transform: none; }
+.style-elegante.mode-foto.has-message:not(.no-brand) #message { left: 56%; max-width: 56vw; }
+
+#empty {
+  position: fixed; inset: 0; display: grid; place-items: center; text-align: center; z-index: 4;
+}
+#empty .title { font-size: 6vw; animation: breathe 3.5s ease-in-out infinite alternate; margin-top: 1vw; }
+#empty .subtitle { font-size: 1.1vw; }
+@keyframes breathe { from { opacity: 0.65; } to { opacity: 1; } }
+
+#proj-qr {
+  position: fixed; z-index: 7; right: 2vw; top: 50%; translate: 0 -50%;
+  background: #fff; padding: 0.6vw; border-radius: var(--r-sm); width: 10vw; text-align: center;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+}
+#proj-qr p { color: #222; font-size: 0.75vw; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 0.4vw; }
+
+#proj-hint {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 9;
+  background: rgba(0, 0, 0, 0.78); color: var(--muted); padding: 8px 18px; border-radius: var(--radius);
+  font-size: 0.8rem; letter-spacing: 0.06em; transition: opacity 0.5s; white-space: nowrap;
+}
+#proj-hint.fade { opacity: 0; }
+
+/* Con mensaje en pantalla, la foto sube un poco para no taparse */
+.has-message { --maxh: calc(var(--size) * 1vh - 12vh); }
+.has-message .pic { bottom: 11vh; top: 1vh; }

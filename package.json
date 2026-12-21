@@ -1,17 +1,22 @@
 {
-  "name": "photo-collage-server",
+  "name": "fotos-evento",
   "version": "1.0.0",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Fotos en vivo para el evento: subir, proyector y kiosco con QR",
   "dependencies": {
-    "express": "^5.2.1",
-    "multer": "^2.0.2"
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
   }
 }
