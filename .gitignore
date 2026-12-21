@@ -24,3 +24,6 @@ Thumbs.db
 
 # Build / cache
 .cache/
+
+# Configuración local de herramientas
+.claude/

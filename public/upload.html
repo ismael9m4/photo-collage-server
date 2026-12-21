@@ -2,31 +2,56 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Subir Fotos</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0a07">
+  <title>Subir fotos</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
 </head>
-<body class="upload-page">
+<body class="festive-bg upload-page">
+  <main class="upload-wrap">
+    <header class="upload-head">
+      <div class="subtitle">Fotógrafos</div>
+      <h1 class="title">Subir fotos</h1>
+      <div class="rule"><i></i></div>
+    </header>
 
-  <div class="upload-card">
-    <h1>📸 Subí tu foto</h1>
-    <p>Aparecerá en la pantalla principal</p>
+    <!-- PIN (solo si el servidor lo pide) -->
+    <section id="pin-box" class="card pin-box hidden">
+      <p>Ingresá el PIN para poder subir fotos</p>
+      <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="····">
+      <button id="pin-ok" class="btn btn-gold btn-block">Entrar</button>
+    </section>
 
-    <form action="/upload" method="POST" enctype="multipart/form-data">
-      <label class="file-input">
-        Seleccionar imagen
-        <input type="file" name="photo" accept="image/*" required>
-      </label>
+    <section id="uploader" class="hidden">
+      <div class="card upload-actions">
+        <label class="btn btn-gold btn-block">
+          <svg class="i"><use href="/icons.svg#camera"/></svg>Tomar foto
+          <input id="camera" type="file" accept="image/*" capture="environment">
+        </label>
+        <label class="btn btn-ghost btn-block">
+          <svg class="i"><use href="/icons.svg#images"/></svg>Elegir fotos
+          <input id="picker" type="file" accept="image/*" multiple>
+        </label>
+        <div id="drop" class="drop-zone">En la PC también podés arrastrar las fotos acá</div>
+        <label class="check">
+          <input id="shrink" type="checkbox" checked>
+          Optimizar antes de subir (más rápido, mantiene buena calidad)
+        </label>
+        <div id="queue" class="queue"></div>
+      </div>
 
-      <button type="submit" class="btn-primary">
-        🚀 Subir foto
-      </button>
-    </form>
+      <div class="stats">
+        <h2>Fotos en pantalla</h2>
+        <span id="count">0</span>
+      </div>
+      <div id="recent" class="recent"></div>
+    </section>
+  </main>
 
-    <a href="gallery.html" class="btn-secondary">
-      👀 Ver galería
-    </a>
-  </div>
-
+  <script src="/common.js"></script>
+  <script src="/upload.js"></script>
 </body>
 </html>

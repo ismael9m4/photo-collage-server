@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fotos del evento</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="festive-bg menu-page">
+  <main class="menu">
+    <div class="subtitle">Fotos del evento</div>
+    <h1 class="title" id="event-name">Reunión de Fin de Año</h1>
+    <div class="rule"><i></i></div>
+
+    <div class="menu-grid">
+      <a class="card menu-item" href="/subir">
+        <svg class="i"><use href="/icons.svg#camera"/></svg>
+        <strong>Subir fotos</strong>
+        <span>Para quienes toman las fotos, desde el celular o la PC</span>
+      </a>
+      <a class="card menu-item" href="/proyector">
+        <svg class="i"><use href="/icons.svg#projector"/></svg>
+        <strong>Proyector</strong>
+        <span>Presentación o collage en vivo. Tecla F para pantalla completa</span>
+      </a>
+      <a class="card menu-item" href="/kiosco">
+        <svg class="i"><use href="/icons.svg#touch"/></svg>
+        <strong>Kiosco táctil</strong>
+        <span>Los invitados buscan su foto y la descargan con un código QR</span>
+      </a>
+      <a class="card menu-item" href="/fotos">
+        <svg class="i"><use href="/icons.svg#phone"/></svg>
+        <strong>Galería en celular</strong>
+        <span>Ver y descargar desde el propio teléfono</span>
+      </a>
+      <a class="card menu-item" href="/config">
+        <svg class="i"><use href="/icons.svg#settings"/></svg>
+        <strong>Configuración</strong>
+        <span>Estilo, animaciones, collage, control remoto y exportar fotos</span>
+      </a>
+    </div>
+
+    <p class="menu-url">Dirección para los celulares &nbsp;<code id="base-url">…</code></p>
+  </main>
+
+  <script src="/common.js"></script>
+  <script>
+    App.config().then((c) => {
+      document.getElementById("event-name").textContent = App.eventName(c.eventName);
+      document.getElementById("base-url").textContent = c.baseUrl;
+    });
+  </script>
+</body>
+</html>

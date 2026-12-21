@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyector</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/projector.css">
+</head>
+<body class="projector-page style-elegante mode-foto">
+  <div id="bgs"><div class="bg"></div><div class="bg"></div></div>
+  <canvas id="particles"></canvas>
+
+  <!-- Modo una foto -->
+  <div id="stage">
+    <div class="pic"><figure class="photo"><div class="ph"><img alt=""></div><figcaption></figcaption><div class="marco-band"><div class="brand-title"></div><img src="/img/deco/logo.png" alt=""></div></figure></div>
+    <div class="pic"><figure class="photo"><div class="ph"><img alt=""></div><figcaption></figcaption><div class="marco-band"><div class="brand-title"></div><img src="/img/deco/logo.png" alt=""></div></figure></div>
+  </div>
+
+  <!-- Modo collage -->
+  <div id="collage"></div>
+
+  <!-- Franja inferior del estilo Marco en el collage -->
+  <div id="marco-band" class="marco-band"><div class="brand-title"></div><img src="/img/deco/logo.png" alt=""></div>
+  <div id="flash"></div>
+
+  <div id="decor">
+    <img class="orn orn-l" src="/img/deco/ornaments.png" alt="">
+    <img class="orn orn-r" src="/img/deco/ornaments.png" alt="">
+    <img class="bal" src="/img/deco/balloons.png" alt="">
+  </div>
+
+  <div id="brand">
+    <div class="brand-title b-title" id="b-title"></div>
+    <img class="b-logo" src="/img/deco/logo.png" alt="">
+  </div>
+
+  <div id="badge-new"><svg class="i"><use href="/icons.svg#sparkle"/></svg><span>Nueva foto</span></div>
+
+  <div id="message"><span></span></div>
+
+  <div id="empty" class="hidden">
+    <div>
+      <div class="subtitle">Bienvenidos</div>
+      <div class="title">Las fotos aparecerán aquí</div>
+      <div class="rule"><i></i></div>
+    </div>
+  </div>
+
+  <div id="proj-qr" class="hidden">
+    <img alt="QR galería">
+    <p>Buscá tus fotos</p>
+  </div>
+
+  <div id="proj-hint">F pantalla completa · Espacio pausa · Flechas cambiar · C collage · Q código QR</div>
+
+  <script src="/common.js"></script>
+  <script src="/projector.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0a07">
+  <title>Tu foto</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="festive-bg photo-page">
+  <main class="photo-wrap">
+    <div class="subtitle" id="event-name">Reunión de Fin de Año</div>
+    <h1 class="title">Tu foto</h1>
+    <div class="rule"><i></i></div>
+
+    <div class="seg" id="seg" role="radiogroup" aria-label="Estilo de la foto">
+      <button role="radio" data-style="elegante">Con firma</button>
+      <button role="radio" data-style="marco">Con marco</button>
+      <button role="radio" data-style="original">Original</button>
+    </div>
+    <!-- Efecto: se ve en pantalla y queda en la foto descargada -->
+    <div class="fx-pick" id="fx-pick">
+      <div class="fx-label">Sumale un efecto</div>
+      <div class="fx-row" id="fx-row" role="radiogroup" aria-label="Efecto"></div>
+    </div>
+
+    <div class="photo-frame">
+      <div class="loading" id="loading"><span class="spin"></span></div>
+      <img id="img" alt="Tu foto">
+    </div>
+
+    <div class="photo-actions">
+      <a class="btn btn-gold btn-block" id="download"><svg class="i"><use href="/icons.svg#download"/></svg>Descargar foto</a>
+      <a class="btn btn-ghost btn-block" href="/fotos"><svg class="i"><use href="/icons.svg#images"/></svg>Ver todas las fotos</a>
+    </div>
+
+    <p class="card ios-tip">
+      <svg class="i"><use href="/icons.svg#phone"/></svg>
+      <span>Si el botón no la guarda en tu galería:<br>
+      <b>mantené presionada la foto</b> y elegí <b>“Guardar imagen”</b> o <b>“Agregar a Fotos”</b>.</span>
+    </p>
+  </main>
+  <canvas class="burst-layer" id="burst"></canvas>
+
+  <script src="/common.js"></script>
+  <script src="/burst.js"></script>
+  <script src="/decor.js"></script>
+  <script>
+    const id = location.pathname.split("/").pop();
+    const img = document.getElementById("img");
+    const dl = document.getElementById("download");
+    const loading = document.getElementById("loading");
+    const fxPick = document.getElementById("fx-pick");
+    const fxRow = document.getElementById("fx-row");
+    const STYLES = ["elegante", "marco", "original"];
+    // el kiosco manda en el QR el estilo y el efecto elegidos (?estilo=marco&efecto=corazones)
+    const params = new URLSearchParams(location.search);
+    const askedStyle = params.get("estilo");
+    let effect = Decor.EFFECTS.includes(params.get("efecto")) ? params.get("efecto") : "";
+    let brandTag = "";
+    let style = "";
+    let shown = "";
+
+    fxRow.innerHTML = Decor.buttons();
+
+    function render() {
+      document.querySelectorAll(".seg button").forEach((b) => {
+        b.classList.toggle("on", b.dataset.style === style);
+        b.setAttribute("aria-checked", b.dataset.style === style);
+      });
+      fxRow.querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("on", b.dataset.effect === effect);
+        b.setAttribute("aria-checked", b.dataset.effect === effect);
+      });
+      const fxNow = effect;
+      const plain = style === "original" && !fxNow; // el original sin efecto se descarga tal cual
+      const src = plain ? App.view(id) : App.framed(id, style, brandTag, fxNow);
+      if (src !== shown) {
+        shown = src;
+        loading.classList.remove("hidden");
+        img.classList.remove("in");
+        img.src = src;
+        party(false);
+      }
+      // con firma o marco se descarga el mismo archivo que ya se ve (sale de la caché, no se baja dos veces)
+      if (plain) {
+        dl.href = `/descargar/${id}?estilo=original`;
+        dl.removeAttribute("download");
+      } else {
+        dl.href = src;
+        dl.download = `fin-de-anio-${id}-${style}${fxNow ? `-${fxNow}` : ""}.jpg`;
+      }
+    }
+
+    img.onload = () => { loading.classList.add("hidden"); img.classList.add("in"); setTimeout(party, 300); };
+    img.onerror = () => { loading.textContent = "No se pudo cargar la foto"; };
+    document.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => { style = b.dataset.style; render(); }));
+    fxRow.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b || b.dataset.effect === effect) return;
+      effect = b.dataset.effect;
+      render();
+    });
+    dl.addEventListener("click", () => App.toast("Descargando…", 2600, "download"));
+
+    // Explosiones animadas del efecto elegido sobre la foto (la descarga lleva los adornos fijos)
+    const fx = window.Burst ? Burst(document.getElementById("burst")) : null;
+    let partyTimer;
+    function party(on = true) {
+      clearInterval(partyTimer);
+      fx?.clear();
+      if (!on || !fx || !effect || !img.classList.contains("in")) return;
+      fx.setKind(effect);
+      const fire = () => {
+        const r = img.getBoundingClientRect();
+        const k = style === "marco" ? Burst.marcoPhotoRect(r.width, r.height) : { x: 0, y: 0, w: r.width, h: r.height };
+        fx.celebrate({ x: r.left + k.x, y: r.top + k.y, w: k.w, h: k.h });
+      };
+      fire(); // una sola vez
+    }
+
+    App.config().then((c) => {
+      document.getElementById("event-name").textContent = App.eventName(c.eventName);
+      brandTag = c.brandTag;
+      style = STYLES.includes(askedStyle) ? askedStyle : c.downloadStyle;
+      render();
+    });
+  </script>
+</body>
+</html>

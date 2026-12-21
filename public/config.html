@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0a07">
+  <title>Configuración</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/config.css">
+</head>
+<body class="festive-bg config-page">
+  <header class="c-head">
+    <div>
+      <div class="subtitle">Panel de control</div>
+      <h1 class="title">Configuración</h1>
+    </div>
+    <div class="c-status" id="status"><svg class="i"><use href="/icons.svg#check"/></svg><span>Los cambios se aplican al instante</span></div>
+  </header>
+
+  <section id="pin-box" class="card pin-box hidden" style="max-width:420px;margin:40px auto">
+    <p>Ingresá el PIN para cambiar la configuración</p>
+    <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="····">
+    <button id="pin-ok" class="btn btn-gold btn-block">Entrar</button>
+  </section>
+
+  <div class="c-layout hidden" id="panel">
+    <!-- Columna fija: vista previa y control remoto -->
+    <aside class="c-aside">
+      <section class="card c-card">
+        <h2><svg class="i"><use href="/icons.svg#projector"/></svg>Vista previa</h2>
+        <div class="c-preview" id="preview">
+          <iframe src="/proyector?espejo" loading="lazy" title="Vista previa del proyector" tabindex="-1"></iframe>
+        </div>
+        <p class="c-note">Es el proyector real en miniatura: todo lo que cambies se ve aquí y en la pantalla del evento.</p>
+      </section>
+
+      <section class="card c-card">
+        <h2><svg class="i"><use href="/icons.svg#touch"/></svg>Control remoto</h2>
+        <div class="c-remote">
+          <button class="btn btn-ghost" data-action="prev" title="Anterior"><svg class="i"><use href="/icons.svg#prev"/></svg></button>
+          <button class="btn btn-ghost" data-action="pause" title="Pausar"><svg class="i"><use href="/icons.svg#pause"/></svg></button>
+          <button class="btn btn-ghost" data-action="play" title="Reproducir"><svg class="i"><use href="/icons.svg#play"/></svg></button>
+          <button class="btn btn-ghost" data-action="next" title="Siguiente"><svg class="i"><use href="/icons.svg#next"/></svg></button>
+        </div>
+        <p class="c-note">Abrí esta página desde tu celular para manejar el proyector a distancia.</p>
+      </section>
+    </aside>
+
+    <main class="c-main">
+      <!-- MODO -->
+      <section class="card c-card">
+        <h2><svg class="i"><use href="/icons.svg#grid"/></svg>Qué se muestra</h2>
+        <div class="c-styles" data-key="projMode">
+          <button data-value="foto"><i class="mini mini-foto"></i><b>Una foto</b><span>Presentación, de a una</span></button>
+          <button data-value="collage"><i class="mini mini-collage"></i><b>Collage</b><span>Muchas fotos que van cambiando</span></button>
+          <button data-value="alternar"><i class="mini mini-alternar"></i><b>Alternar</b><span>Collage y presentación turnándose</span></button>
+        </div>
+        <p class="c-note">El collage necesita al menos 4 fotos; mientras tanto se muestra de a una.</p>
+      </section>
+
+      <!-- ESTILO -->
+      <section class="card c-card">
+        <h2><svg class="i"><use href="/icons.svg#image"/></svg>Estilo</h2>
+        <div class="c-field">
+          <label>Diseño</label>
+          <div class="c-styles" data-key="projStyle">
+            <button data-value="elegante"><i class="mini mini-elegante"></i><b>Elegante</b><span>Foto grande, adornos en las esquinas</span></button>
+            <button data-value="marco"><i class="mini mini-marco"></i><b>Marco</b><span>Marco azul y dorado a la medida de cada foto</span></button>
+            <button data-value="simple"><i class="mini mini-simple"></i><b>Simple</b><span>Solo las fotos</span></button>
+          </div>
+        </div>
+        <div class="c-field" data-hide-when="projStyle=marco">
+          <label>Borde de la foto</label>
+          <div class="c-seg" data-key="projPhotoBorder">
+            <button data-value="dorado">Dorado</button>
+            <button data-value="fino">Línea fina</button>
+            <button data-value="polaroid">Polaroid</button>
+            <button data-value="ninguno">Sin borde</button>
+          </div>
+        </div>
+        <div class="c-field">
+          <label>Fondo</label>
+          <div class="c-seg" data-key="projBackground">
+            <button data-value="desenfocado">Foto desenfocada</button>
+            <button data-value="oscuro">Oscuro</button>
+            <button data-value="dorado">Resplandor dorado</button>
+          </div>
+        </div>
+        <div class="c-field">
+          <label>Tamaño de la foto <output data-out="projPhotoSize" data-unit="%"></output></label>
+          <input type="range" min="60" max="100" step="1" data-key="projPhotoSize">
+        </div>
+        <div class="c-toggles">
+          <label class="c-toggle" data-hide-when="projStyle!=elegante"><input type="checkbox" data-key="projDecor"><span></span>Adornos y globos</label>
+          <label class="c-toggle"><input type="checkbox" data-key="projBrand"><span></span>Título y logo</label>
+        </div>
+      </section>
+
+      <!-- ANIMACIONES -->
+      <section class="card c-card">
+        <h2><svg class="i"><use href="/icons.svg#sparkle"/></svg>Animaciones</h2>
+        <div class="c-field">
+          <label>Transición entre fotos</label>
+          <div class="c-seg" data-key="projTransition">
+            <button data-value="aleatoria">Variada</button>
+            <button data-value="fundido">Fundido</button>
+            <button data-value="zoom">Zoom</button>
+            <button data-value="deslizar">Deslizar</button>
+            <button data-value="elevar">Elevar</button>
+            <button data-value="desenfoque">Desenfoque</button>
+            <button data-value="cortina">Cortina</button>
+            <button data-value="iris">Círculo</button>
+            <button data-value="voltear">Voltear</button>
+            <button data-value="giro">Giro</button>
+          </div>
+        </div>
+        <div class="c-field">
+          <label>Velocidad de las transiciones</label>
+          <div class="c-seg" data-key="projSpeed">
+            <button data-value="lenta">Lenta</button>
+            <button data-value="normal">Normal</button>
+            <button data-value="rapida">Rápida</button>
+          </div>
+        </div>
+        <div class="c-field">
+          <label>Movimiento de la foto</label>
+          <div class="c-seg" data-key="projMotion">
+            <button data-value="ninguno">Quieta</button>
+            <button data-value="suave">Suave</button>
+            <button data-value="marcado">Marcado</button>
+          </div>
+        </div>
+        <div class="c-field">
+          <label>Efecto de fondo</label>
+          <div class="c-seg" data-key="projEffect">
+            <button data-value="ninguno">Ninguno</button>
+            <button data-value="destellos">Destellos</button>
+            <button data-value="bokeh">Luces</button>
+            <button data-value="estrellas">Estrellas</button>
+            <button data-value="nieve">Nieve</button>
+          </div>
+        </div>
+        <div class="c-field">
+          <label>Cuando llega una foto nueva</label>
+          <div class="c-seg" data-key="projNewPhoto">
+            <button data-value="confeti">Papelitos dorados</button>
+            <button data-value="brillo">Destello de luz</button>
+            <button data-value="ninguno">Nada</button>
+          </div>
+        </div>
+        <div class="c-field" data-hide-when="projMode=collage">
+          <label>Segundos por foto <output data-out="projSeconds" data-unit=" s"></output></label>
+          <input type="range" min="3" max="30" step="1" data-key="projSeconds">
+        </div>
+        <div class="c-field" data-hide-when="projMode=foto">
+          <label>Collage: cambiar una foto cada <output data-out="projCollageSwap" data-unit=" s"></output></label>
+          <input type="range" min="2" max="20" step="1" data-key="projCollageSwap">
+        </div>
+        <div class="c-field" data-hide-when="projMode=collage">
+          <label>Orden</label>
+          <div class="c-seg" data-key="projOrder">
+            <button data-value="aleatorio">Aleatorio</button>
+            <button data-value="recientes">Más recientes primero</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLLAGE -->
+      <section class="card c-card" data-hide-when="projMode=foto">
+        <h2><svg class="i"><use href="/icons.svg#grid"/></svg>Collage</h2>
+        <div class="c-field">
+          <label>Cambiar el diseño cada <output data-out="projCollageLayout" data-unit=" s"></output></label>
+          <input type="range" min="15" max="300" step="5" data-key="projCollageLayout">
+        </div>
+        <div class="c-field">
+          <label>Separación entre fotos <output data-out="projCollageGap" data-unit=""></output></label>
+          <input type="range" min="0" max="24" step="1" data-key="projCollageGap">
+        </div>
+        <div class="c-field">
+          <label>Animación al cambiar</label>
+          <div class="c-seg" data-key="projCollageAnim">
+            <button data-value="aleatoria">Variada</button>
+            <button data-value="fundido">Fundido</button>
+            <button data-value="voltear">Voltear</button>
+            <button data-value="deslizar">Deslizar</button>
+            <button data-value="zoom">Zoom</button>
+            <button data-value="cortina">Cortina</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EN PANTALLA -->
+      <section class="card c-card">
+        <h2><svg class="i"><use href="/icons.svg#type"/></svg>Mensaje y código QR</h2>
+        <div class="c-toggles">
+          <label class="c-toggle"><input type="checkbox" data-key="projMessageOn"><span></span>Mostrar un mensaje en pantalla</label>
+        </div>
+        <div class="c-field" data-hide-when="projMessageOn=false">
+          <input type="text" class="c-input" data-key="projMessage" maxlength="140" placeholder="Ej.: Bienvenidos · Escaneá el QR para llevarte tus fotos">
+        </div>
+        <div class="c-toggles">
+          <label class="c-toggle"><input type="checkbox" data-key="projShowQr"><span></span>Código QR para ver las fotos en el celular</label>
+        </div>
+      </section>
+
+      <!-- KIOSCO -->
+      <section class="card c-card">
+        <h2><svg class="i"><use href="/icons.svg#touch"/></svg>Kiosco táctil</h2>
+        <div class="c-field">
+          <label>Volver al inicio sin uso <output data-out="kioskIdle" data-unit=" s"></output></label>
+          <input type="range" min="15" max="300" step="5" data-key="kioskIdle">
+        </div>
+        <div class="c-toggles">
+          <label class="c-toggle"><input type="checkbox" data-key="kioskScreensaver"><span></span>Protector de pantalla con fotos</label>
+        </div>
+      </section>
+
+      <!-- DESCARGAS -->
+      <section class="card c-card">
+        <h2><svg class="i"><use href="/icons.svg#download"/></svg>Fotos que se descargan</h2>
+        <p class="c-note">Estilo elegido de entrada. En el kiosco y en el celular cada invitado puede cambiarlo.</p>
+        <div class="c-seg c-seg-full" data-key="downloadStyle">
+          <button data-value="elegante">Con firma</button>
+          <button data-value="marco">Con marco</button>
+          <button data-value="original">Original</button>
+        </div>
+        <div class="c-dl-preview"><img id="dl-preview" alt=""><span id="dl-empty">Subí una foto para ver el ejemplo</span></div>
+        <p class="c-note">En el kiosco y el celular cada invitado puede sumarle un efecto (corazones, estrellas…) a su foto.</p>
+      </section>
+
+      <!-- EVENTO -->
+      <section class="card c-card">
+        <h2><svg class="i"><use href="/icons.svg#settings"/></svg>Evento</h2>
+        <div class="c-field">
+          <label for="eventName">Nombre del evento</label>
+          <input type="text" id="eventName" data-key="eventName" maxlength="60" class="c-input">
+          <div class="c-title-preview"><div class="brand-title" id="title-preview"></div></div>
+          <p class="c-note">La primera palabra va grande en cursiva y el resto debajo. Para elegir dónde cortar, usá <code>|</code>, por ejemplo <code>Fiesta de | Fin de Año</code>.</p>
+        </div>
+        <div class="c-links">
+          <a class="btn btn-ghost" href="/proyector" target="_blank"><svg class="i"><use href="/icons.svg#projector"/></svg>Proyector</a>
+          <a class="btn btn-ghost" href="/kiosco" target="_blank"><svg class="i"><use href="/icons.svg#touch"/></svg>Kiosco</a>
+          <a class="btn btn-ghost" href="/subir" target="_blank"><svg class="i"><use href="/icons.svg#camera"/></svg>Subir</a>
+          <a class="btn btn-ghost" href="/fotos" target="_blank"><svg class="i"><use href="/icons.svg#phone"/></svg>Celular</a>
+        </div>
+        <p class="c-note">Dirección para celulares: <code id="base-url"></code> · <span id="photo-count"></span></p>
+        <div class="c-actions">
+          <a class="btn btn-gold" id="export"><svg class="i"><use href="/icons.svg#archive"/></svg>Descargar todas (ZIP)</a>
+          <button class="btn btn-ghost" id="reset"><svg class="i"><use href="/icons.svg#refresh"/></svg>Valores por defecto</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/config.js"></script>
+</body>
+</html>

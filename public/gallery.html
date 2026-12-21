@@ -2,23 +2,101 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Galería</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0a07">
+  <title>Buscá tu foto</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/gallery.css">
 </head>
-<body class="gallery-page">
-
-  <div id="viewer">
-
-    <div id="photo-container">
-      <img id="photo" alt="">
-      <div id="empty-message">NO HAY IMÁGENES</div>
+<body class="festive-bg gallery-page">
+  <header class="g-header">
+    <div class="g-top">
+      <div class="grow">
+        <div class="subtitle">Galería del evento</div>
+        <h1 class="title" id="event-name">Reunión de Fin de Año</h1>
+        <div class="g-sub" id="sub"><svg class="i"><use href="/icons.svg#touch"/></svg><span>Tocá una foto para verla y llevártela</span></div>
+        <div class="g-count" id="count"></div>
+      </div>
+      <div class="g-phone-qr">
+        <img id="gallery-qr" alt="">
+        <span>Todas las fotos en tu celular</span>
+      </div>
     </div>
+    <nav class="chips" id="chips"></nav>
+  </header>
 
-    <div id="frame"></div>
+  <main class="grid" id="grid"></main>
 
-  </div>
+  <button class="btn btn-gold new-pill" id="new-pill"><svg class="i"><use href="/icons.svg#arrow-up"/></svg><span>Hay fotos nuevas</span></button>
+  <button class="btn btn-gold to-top" id="to-top" aria-label="Volver arriba"><svg class="i"><use href="/icons.svg#arrow-up"/></svg></button>
 
-  <script src="gallery.js"></script>
+  <!-- Visor -->
+  <section class="viewer" id="viewer" aria-hidden="true">
+    <div class="v-stage" id="v-stage">
+      <div class="v-bg" id="v-bg"></div>
+      <div class="v-spinner"></div>
+      <!-- Vista previa del estilo elegido, dibujada en el navegador (igual a la descarga) -->
+      <figure class="v-photo" id="v-photo">
+        <img class="v-img" id="v-img" alt="">
+        <div class="vp-decor" id="vp-decor"></div>
+        <div class="vp-firma"><div class="brand-title"></div><img class="vp-logo" src="/img/deco/logo.png" alt=""></div>
+        <div class="vp-band"><div class="brand-title"></div><img class="vp-logo" src="/img/deco/logo.png" alt=""></div>
+      </figure>
+      <canvas class="v-burst" id="v-burst"></canvas>
+      <button class="v-nav v-prev" id="v-prev" aria-label="Anterior"><svg class="i"><use href="/icons.svg#chevron-left"/></svg></button>
+      <button class="v-nav v-next" id="v-next" aria-label="Siguiente"><svg class="i"><use href="/icons.svg#chevron-right"/></svg></button>
+    </div>
+    <aside class="v-side">
+      <button class="btn btn-ghost v-close" id="v-close"><svg class="i"><use href="/icons.svg#close"/></svg>Cerrar</button>
+      <div class="v-styles">
+        <div class="v-styles-label">Estilo</div>
+        <div class="v-styles-row" id="v-styles" role="radiogroup" aria-label="Estilo de la foto">
+          <button role="radio" data-style="elegante"><i class="sty sty-elegante"></i><span>Con firma</span></button>
+          <button role="radio" data-style="marco"><i class="sty sty-marco"></i><span>Con marco</span></button>
+          <button role="radio" data-style="original"><i class="sty sty-original"></i><span>Original</span></button>
+        </div>
+        <!-- Efecto: se ve en pantalla y queda en la foto descargada -->
+        <div class="v-effects" id="v-effects">
+          <div class="v-styles-label">Efecto</div>
+          <div class="v-effects-row" id="v-effects-row" role="radiogroup" aria-label="Efecto"></div>
+        </div>
+      </div>
+      <div class="v-qr"><img id="v-qr" alt="Código QR para descargar"></div>
+      <div class="v-info">
+        <h3>Llevate esta foto</h3>
+        <p class="v-scan">Escaneá el código con la cámara de tu celular</p>
+        <ol class="v-steps">
+          <li>Abrí la cámara de tu celular</li>
+          <li>Apuntá al código QR</li>
+          <li>Tocá el enlace y descargala</li>
+        </ol>
+        <div class="v-wifi"><svg class="i"><use href="/icons.svg#wifi"/></svg>Conectate al Wi-Fi del evento</div>
+        <div class="v-dl">
+          <a class="btn btn-gold btn-block" id="v-dl-main"><svg class="i"><use href="/icons.svg#download"/></svg><span>Descargar</span></a>
+        </div>
+      </div>
+      <div class="v-meta" id="v-meta"></div>
+    </aside>
+  </section>
+
+  <!-- Protector de pantalla del kiosco -->
+  <section class="saver" id="saver" aria-hidden="true">
+    <div class="s-slide"><div class="s-bg"></div><img alt=""></div>
+    <div class="s-slide"><div class="s-bg"></div><img alt=""></div>
+    <canvas id="saver-fx"></canvas>
+    <div class="s-cta">
+      <div class="brand-title s-title" id="s-title"></div>
+      <div class="rule"><i></i></div>
+      <div class="s-touch"><svg class="i"><use href="/icons.svg#touch"/></svg><span>Tocá la pantalla para buscar tu foto</span></div>
+    </div>
+  </section>
+
+  <script src="/common.js"></script>
+  <script src="/burst.js"></script>
+  <script src="/decor.js"></script>
+  <script src="/gallery.js"></script>
 </body>
 </html>
